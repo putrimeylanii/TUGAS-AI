@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dasbor Curah Hujan Tana Toraja 2020–2025</title>
+<style>
+:root{--bg:#f3f7f9;--card:#fff;--tx:#10263b;--mu:#586a7b;--ln:#dbe4eb;--ac:#0b6e8a;--navy:#0e3a5c;--up:#1c5d99;--dn:#b9770e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1821;--card:#15232f;--tx:#e6eef4;--mu:#9bb0c1;--ln:#26394a;--ac:#4fb6d2;--navy:#9cc9e8;--up:#5aa2e0;--dn:#e0a84a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1821;--card:#15232f;--tx:#e6eef4;--mu:#9bb0c1;--ln:#26394a;--ac:#4fb6d2;--navy:#9cc9e8;--up:#5aa2e0;--dn:#e0a84a;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+header{padding:28px clamp(16px,4vw,48px) 18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+h1{margin:0;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.01em;color:var(--navy)}
+header p{margin:4px 0 0;color:var(--mu);font-size:15px}
+button,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--ln);padding:10px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.bar:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:-1}
+.g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.g>b{font-size:14px;color:var(--mu);font-weight:600;margin-right:2px}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+main{padding:20px clamp(16px,4vw,48px) 48px;display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;min-width:0}
+.k .l{color:var(--mu);font-size:14px}.k .v{font-size:clamp(26px,2.6vw,34px);font-weight:700;color:var(--navy);line-height:1.2;margin:4px 0}
+.k .v small{font-size:15px;font-weight:600;color:var(--mu)}.k .d{font-size:14px;color:var(--mu)}.up{color:var(--up)!important;font-weight:600}.dn{color:var(--dn)!important;font-weight:600}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(12,1fr)}.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+@media(max-width:900px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}}
+h2{margin:0 0 2px;font-size:18px;color:var(--navy)}.sub{margin:0 0 10px;color:var(--mu);font-size:14px}
+.cv{position:relative;height:300px}.cv.t{height:340px}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ins .card{border-left:5px solid var(--ac)}.ins h3{margin:0 0 4px;font-size:16px;color:var(--navy)}.ins p{margin:0;font-size:15px}
+.hm{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 6px;text-align:center;border:2px solid var(--card)}th{color:var(--mu);font-weight:600}td.c{border-radius:4px}
+.note{font-size:14px;color:var(--mu)}.note li{margin:3px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.empty{padding:40px;text-align:center;color:var(--mu)}
+@media print{.bar button,#theme{display:none}.bar{position:static}body{background:#fff}}
+</style></head><body>
+<header><div><h1>Dasbor Curah Hujan Kabupaten Tana Toraja</h1>
+<p>Stasiun Meteorologi Toraja · Data bulanan Januari 2020 – Desember 2025 (72 bulan) · satuan milimeter (mm)</p></div>
+<button id="theme" type="button">Ganti tema</button></header>
+
+<div class="bar" role="group" aria-label="Filter">
+ <div class="g"><b>Tahun</b><span id="fy" class="g"></span></div>
+ <div class="g"><b>Bulan</b><select id="m1" aria-label="Dari bulan"></select><span>sampai</span><select id="m2" aria-label="Sampai bulan"></select></div>
+ <div class="g"><b>Klasifikasi</b><span id="fc" class="g"></span></div>
+ <button id="rs" type="button">Atur ulang filter</button>
+</div>
+
+<main>
+ <section class="kpis" id="kpis" aria-live="polite"></section>
+ <div id="emp" class="card empty" style="display:none">Tidak ada data untuk kombinasi filter ini. Pilih minimal satu tahun, rentang bulan, dan klasifikasi, atau klik “Atur ulang filter”.</div>
+ <div id="body" class="grid">
+  <div class="card s12"><h2>Curah hujan bulanan 2020–2025</h2><p class="sub">Warna batang menurut klasifikasi BMKG; garis putus-putus adalah rata-rata bulan yang sama sepanjang 2020–2025 (normal).</p><div class="cv t"><canvas id="c1"></canvas></div></div>
+  <div class="card s7"><h2>Pola musiman: rata-rata, minimum, dan maksimum per bulan</h2><p class="sub">Menunjukkan puncak musim hujan dan musim kemarau.</p><div class="cv"><canvas id="c3"></canvas></div></div>
+  <div class="card s5"><h2>Total hujan per tahun</h2><p class="sub">Jumlah bulan terpilih; garis = rata-rata antar tahun.</p><div class="cv"><canvas id="c2"></canvas></div></div>
+  <div class="card s7"><h2>Selisih terhadap normal per tahun</h2><p class="sub">Total tahun itu dibanding total normal untuk bulan yang sama (%).</p><div class="cv"><canvas id="c5"></canvas></div></div>
+  <div class="card s5"><h2>Komposisi bulan basah, lembab, kering</h2><p class="sub">Jumlah bulan menurut klasifikasi.</p><div class="cv"><canvas id="c4"></canvas></div></div>
+  <div class="card s12"><h2>Peta panas tahun × bulan (mm)</h2><p class="sub">Semakin gelap semakin basah. Sel pudar berada di luar filter.</p><div class="hm" id="hm"></div></div>
+ </div>
+ <section><h2 style="margin-bottom:10px">Temuan utama dan pertanyaan untuk pimpinan</h2><div class="ins" id="ins"></div></section>
+ <section class="card"><details><summary>Catatan kualitas data dan metode</summary><ul class="note">
+  <li>Sumber: tabel “Jumlah Curah Hujan menurut Bulan di Kabupaten Tana Toraja” (berkas CURAH_HUJAN_STAMET_TORAJA_2020-2025). Data disematkan langsung sebagai JSON di berkas ini (tanpa server).</li>
+  <li>Tabel sumber memuat kolom 2021 dan 2022 dua kali. Kolom kembar identik, kecuali tiga sel 2022 yang berbeda tipis: Agustus (248,4 vs 248,2), November (343,1 vs 343,5), Desember (352,4 vs 352,6). Dasbor memakai kolom pertama; selisihnya di bawah 0,5 mm dan tidak mengubah kesimpulan.</li>
+  <li>Sel November 2021 tertulis “628,,9” (salah ketik) dan dibaca sebagai 628,9 mm. Mohon dikonfirmasi ke Stamet.</li>
+  <li>Judul tabel menyebut 2021–2025, tetapi isinya mulai 2020. Dasbor memakai 2020–2025.</li>
+  <li>Klasifikasi bulanan (acuan umum BMKG): basah ≥200 mm, lembab 100–199 mm, kering &lt;100 mm. “Normal” = rata-rata bulan yang sama selama enam tahun, bukan normal klimatologi 30 tahun.</li>
+ </ul></details></section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+/* ===== Data (mm) per tahun, urut Jan–Des ===== */
+const D={2020:[258.9,482.3,424.1,669.9,370.4,219.7,161.5,106.3,125.1,456.9,226.1,134.3],
+2021:[404.5,235.0,502.8,262.1,248.0,73.5,146.3,162.5,215.1,202.5,628.9,108.8],
+2022:[206.0,254.6,273.3,352.2,281.1,158.5,183.4,248.4,103.8,230.6,343.1,352.4],
+2023:[139.6,121.8,414.8,364.9,213.3,154.3,75.9,31.3,12.5,36.9,137.4,305.2],
+2024:[429.0,440.0,279.1,492.8,245.4,170.1,239.2,97.9,47.5,129.4,295.2,176.0],
+2025:[274.4,225.9,241.2,379.2,262.7,262.6,65.2,105.0,92.1,361.1,146.8,257.1]};
+const M=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],MS=M.map(m=>m.slice(0,3));
+const Y=Object.keys(D).map(Number);
+const CN=['Basah (≥200 mm)','Lembab (100–199 mm)','Kering (<100 mm)'],CC=['#1c5d99','#5bb0c9','#e0a84a'];
+const cls=v=>v>=200?0:v>=100?1:2;
+const ALL=Y.flatMap(y=>D[y].map((v,m)=>({y,m,v})));
+const base=M.map((_,m)=>ALL.filter(r=>r.m==m).reduce((a,r)=>a+r.v,0)/Y.length); // normal per bulan
+const S={y:new Set(Y),m1:0,m2:11,c:new Set([0,1,2])};
+const f=(v,d=1)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sum=a=>a.reduce((x,r)=>x+r.v,0);
+const $=id=>document.getElementById(id);
+const rows=()=>ALL.filter(r=>S.y.has(r.y)&&r.m>=S.m1&&r.m<=S.m2&&S.c.has(cls(r.v)));
+const lab=r=>MS[r.m]+' '+r.y;
+
+/* ===== Kontrol filter ===== */
+Y.forEach(y=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=y;b.setAttribute('aria-pressed','true');
+ b.onclick=()=>{S.y.has(y)?S.y.delete(y):S.y.add(y);b.setAttribute('aria-pressed',S.y.has(y));draw()};$('fy').append(b)});
+CN.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n.split(' ')[0];b.title=n;b.setAttribute('aria-pressed','true');
+ b.onclick=()=>{S.c.has(i)?S.c.delete(i):S.c.add(i);b.setAttribute('aria-pressed',S.c.has(i));draw()};$('fc').append(b)});
+[$('m1'),$('m2')].forEach((s,k)=>{M.forEach((m,i)=>s.add(new Option(m,i)));s.value=k?11:0;
+ s.onchange=()=>{S.m1=+$('m1').value;S.m2=+$('m2').value;if(S.m1>S.m2){if(k){S.m1=S.m2}else{S.m2=S.m1}$('m1').value=S.m1;$('m2').value=S.m2}draw()}});
+$('rs').onclick=()=>{S.y=new Set(Y);S.c=new Set([0,1,2]);S.m1=0;S.m2=11;$('m1').value=0;$('m2').value=11;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','true'));draw()};
+$('theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark';r.dataset.theme=d?'light':'dark';draw()};
+
+/* ===== Grafik ===== */
+const ch={};
+function mk(id,cfg){ch[id]&&ch[id].destroy();const st=getComputedStyle(document.documentElement),tx=st.getPropertyValue('--mu').trim(),ln=st.getPropertyValue('--ln').trim();
+ Chart.defaults.color=tx;Chart.defaults.font.size=13;Chart.defaults.animation.duration=250;
+ cfg.options=Object.assign({responsive:true,maintainAspectRatio:false},cfg.options);
+ const sc=cfg.options.scales;if(sc)Object.values(sc).forEach(a=>{a.grid=Object.assign({color:ln},a.grid)});
+ ch[id]=new Chart($(id),cfg)}
+const yAx=t=>({beginAtZero:true,title:{display:true,text:t}});
+const tip=u=>({callbacks:{label:c=>' '+c.dataset.label+': '+f(c.parsed.y??c.parsed)+u}});
+
+function kpi(l,v,u,d,c){return `<div class="card k"><div class="l">${l}</div><div class="v">${v} <small>${u}</small></div><div class="d ${c||''}">${d}</div></div>`}
+
+function draw(){
+ const R=rows(),n=R.length,body=$('body');
+ $('emp').style.display=n?'none':'block';body.style.display=n?'grid':'none';
+ if(!n){$('kpis').innerHTML='';$('ins').innerHTML='';return}
+ const tot=sum(R),avg=tot/n,exp=R.reduce((a,r)=>a+base[r.m],0),dv=(tot-exp)/exp*100;
+ const mx=R.reduce((a,r)=>r.v>a.v?r:a),mn=R.reduce((a,r)=>r.v<a.v?r:a);
+ const cnt=[0,1,2].map(i=>R.filter(r=>cls(r.v)==i).length);
+ const sd=Math.sqrt(R.reduce((a,r)=>a+(r.v-avg)**2,0)/n),cv=sd/avg*100;
+ const arrow=dv>=0?'▲':'▼';
+ $('kpis').innerHTML=
+  kpi('Total curah hujan',f(tot,0),'mm',`${arrow} ${f(Math.abs(dv))}% ${dv>=0?'di atas':'di bawah'} normal`,dv>=0?'up':'dn')+
+  kpi('Rata-rata per bulan',f(avg),'mm',`${n} bulan terpilih`)+
+  kpi('Bulan terbasah',f(mx.v),'mm',lab(mx),'up')+
+  kpi('Bulan terkering',f(mn.v),'mm',lab(mn),'dn')+
+  kpi('Bulan basah',cnt[0],'bulan',f(cnt[0]/n*100)+'% dari total')+
+  kpi('Bulan kering',cnt[2],'bulan',f(cnt[2]/n*100)+'% dari total')+
+  kpi('Variabilitas (CV)',f(cv),'%','Simpangan baku ÷ rata-rata');
+
+ mk('c1',{type:'bar',data:{labels:R.map(lab),datasets:[
+  {label:'Curah hujan',data:R.map(r=>r.v),backgroundColor:R.map(r=>CC[cls(r.v)]),order:2},
+  {type:'line',label:'Normal bulan yang sama',data:R.map(r=>base[r.m]),borderColor:'#7a8b99',borderDash:[6,4],pointRadius:0,borderWidth:2,order:1}]},
+  options:{scales:{y:yAx('Curah hujan (mm)'),x:{ticks:{maxRotation:60,autoSkip:true}}},plugins:{tooltip:tip(' mm'),legend:{display:true,labels:{generateLabels:()=>CN.map((t,i)=>({text:t,fillStyle:CC[i],strokeStyle:CC[i]})).concat([{text:'Normal',fillStyle:'#7a8b99',strokeStyle:'#7a8b99'}])}}}}});
+
+ const ms=[...new Set(R.map(r=>r.m))].sort((a,b)=>a-b),by=m=>R.filter(r=>r.m==m).map(r=>r.v);
+ mk('c3',{type:'bar',data:{labels:ms.map(m=>MS[m]),datasets:[
+  {label:'Rata-rata',data:ms.map(m=>by(m).reduce((a,b)=>a+b,0)/by(m).length),backgroundColor:'#2f9bb5'},
+  {type:'line',label:'Maksimum',data:ms.map(m=>Math.max(...by(m))),borderColor:'#0e3a5c',pointRadius:3,tension:.25},
+  {type:'line',label:'Minimum',data:ms.map(m=>Math.min(...by(m))),borderColor:'#e0a84a',pointRadius:3,tension:.25}]},
+  options:{scales:{y:yAx('mm')},plugins:{tooltip:tip(' mm')}}});
+
+ const ys=Y.filter(y=>R.some(r=>r.y==y)),yt=ys.map(y=>sum(R.filter(r=>r.y==y))),ya=yt.reduce((a,b)=>a+b,0)/yt.length;
+ mk('c2',{type:'bar',data:{labels:ys,datasets:[{label:'Total',data:yt,backgroundColor:'#0b6e8a'},
+  {type:'line',label:'Rata-rata antar tahun',data:ys.map(()=>ya),borderColor:'#e0a84a',borderDash:[6,4],pointRadius:0}]},
+  options:{scales:{y:yAx('mm per tahun')},plugins:{tooltip:tip(' mm')}}});
+
+ const an=ys.map(y=>{const q=R.filter(r=>r.y==y),e=q.reduce((a,r)=>a+base[r.m],0);return(sum(q)-e)/e*100});
+ mk('c5',{type:'bar',data:{labels:ys,datasets:[{label:'Selisih vs normal',data:an,backgroundColor:an.map(v=>v>=0?'#1c5d99':'#e0a84a')}]},
+  options:{scales:{y:{title:{display:true,text:'Selisih (%)'}}},plugins:{legend:{display:false},tooltip:tip('%')}}});
+
+ mk('c4',{type:'doughnut',data:{labels:CN,datasets:[{data:cnt,backgroundColor:CC,borderWidth:0}]},
+  options:{cutout:'58%',plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw} bulan`}}}}});
+
+ /* peta panas */
+ let h='<table><thead><tr><th></th>'+MS.map(m=>`<th>${m}</th>`).join('')+'<th>Total</th></tr></thead><tbody>';
+ Y.forEach(y=>{h+=`<tr><th>${y}</th>`;D[y].forEach((v,m)=>{const on=R.some(r=>r.y==y&&r.m==m),a=Math.min(v/700,1)*.9+.06;
+  h+=`<td class="c" style="background:rgba(28,93,153,${a});color:${a>.45?'#fff':'#10263b'};opacity:${on?1:.18}" title="${M[m]} ${y}: ${f(v)} mm">${f(v,0)}</td>`});
+  const q=R.filter(r=>r.y==y);h+=`<td><b>${q.length?f(sum(q),0):'–'}</b></td></tr>`});
+ $('hm').innerHTML=h+'</tbody></table>';
+
+ /* temuan dinamis */
+ const I=[];
+ const bi=yt.indexOf(Math.max(...yt)),di=yt.indexOf(Math.min(...yt));
+ if(ys.length>1)I.push(['Tahun terbasah dan terkering',`${ys[bi]} terbasah (${f(yt[bi],0)} mm), ${ys[di]} terkering (${f(yt[di],0)} mm), selisih ${f(yt[bi]-yt[di],0)} mm. Apakah rencana air baku dan irigasi sudah menyiapkan skenario tahun seperti ${ys[di]}?`]);
+ const av=ms.map(m=>by(m).reduce((a,b)=>a+b,0)/by(m).length),pk=ms[av.indexOf(Math.max(...av))],lw=ms[av.indexOf(Math.min(...av))];
+ I.push(['Puncak hujan dan kemarau terdalam',`Rata-rata tertinggi jatuh pada ${M[pk]} (${f(Math.max(...av),0)} mm) dan terendah pada ${M[lw]} (${f(Math.min(...av),0)} mm). Apakah kalender tanam, pemeliharaan jalan, dan kesiapsiagaan longsor sudah mengikuti pola ini?`]);
+ const rg=ms.map(m=>Math.max(...by(m))-Math.min(...by(m))),vi=ms[rg.indexOf(Math.max(...rg))];
+ I.push(['Bulan paling sulit diprediksi',`${M[vi]} punya rentang antar tahun terbesar: ${f(Math.min(...by(vi)),0)}–${f(Math.max(...by(vi)),0)} mm. Perlu pemantauan harian dan peringatan dini pada bulan ini, bukan hanya mengandalkan rata-rata?`]);
+ const ky=ys.map(y=>R.filter(r=>r.y==y&&cls(r.v)==2).length),ki=ky.indexOf(Math.max(...ky));
+ I.push(['Frekuensi bulan kering',`${cnt[2]} dari ${n} bulan (${f(cnt[2]/n*100)}%) tergolong kering.${ky[ki]?` Terbanyak pada ${ys[ki]} (${ky[ki]} bulan). Apakah ada kekurangan air bersih atau gagal panen yang tercatat pada periode itu?`:' Tidak ada bulan kering pada pilihan ini.'}`]);
+ const ly=ys[ys.length-1],la=an[an.length-1];
+ I.push([`Posisi ${ly} terhadap normal`,`Total ${ly} ${f(Math.abs(la))}% ${la>=0?'di atas':'di bawah'} normal untuk bulan yang dipilih. ${Math.abs(la)<10?'Selisih kecil; tidak perlu tindakan khusus.':'Selisih cukup besar; perlu ditinjau apakah dampak lapangan sejalan dengan angka ini.'}`]);
+ I.push(['Kejadian ekstrem',`Tertinggi ${f(mx.v,0)} mm (${lab(mx)}), terendah ${f(mn.v,0)} mm (${lab(mn)}). Rasio ${f(mx.v/mn.v,0)}× menunjukkan ayunan besar; apakah ambang siaga banjir/longsor dan kekeringan perlu ditinjau ulang?`]);
+ $('ins').innerHTML=I.map(i=>`<div class="card"><h3>${i[0]}</h3><p>${i[1]}</p></div>`).join('');
+}
+draw();
+</script></body></html>
